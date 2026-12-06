@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bem Quentinhas Delivery</title>
+<meta name="description" content="Marmitas caseiras em Botucatu/SP. Veja o cardápio e peça pelo WhatsApp. Delivery e retirada, segunda a sexta, das 10h30 às 14h45.">
+<meta property="og:title" content="Bem Quentinhas Delivery">
+<meta property="og:description" content="Marmitas caseiras em Botucatu/SP. Veja o cardápio e peça pelo WhatsApp.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "Bem Quentinhas Delivery",
+  "servesCuisine": "Brasileira",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Rua Rafael Lopes, 895",
+    "addressLocality": "Botucatu",
+    "addressRegion": "SP",
+    "addressCountry": "BR"
+  },
+  "telephone": "+55 14 99712-0475",
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "opens": "10:30",
+      "closes": "14:45"
+    }
+  ],
+  "sameAs": [
+    "https://www.instagram.com/bemquentinhas_btu"
+  ],
+  "paymentAccepted": "Pix, Nubank, pagamento na entrega"
+}
+</script>
+<script src="js/config.js" defer></script>
+<script src="js/app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><img src="assets/img/logo.png" alt="">Bem Quentinhas</a>
+    <nav class="nav" aria-label="Seções"><a href="#cardapio">Cardápio</a><a href="#pedido">Pedir</a><a href="#sobre">Sobre</a></nav>
+    <a class="btn btn-mostarda btn-sm" href="#pedido">Fazer pedido</a>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Delivery de marmitas · Botucatu</span>
+        <h1>Comida caseira, quentinha, na sua porta.</h1>
+        <p class="lead">Parmegiana, strogonoff, frango à milanesa, tilápia e churrasco, sempre com arroz, feijão e acompanhamentos à sua escolha. Tem combo para casal.</p>
+        <div class="hero-actions">
+          <a class="btn btn-mostarda" href="#cardapio">Ver o cardápio</a>
+          <span class="hint">Peça pelo WhatsApp</span>
+        </div>
+      </div>
+      <div class="selo">
+        <div class="vapor" aria-hidden="true"><span></span><span></span><span></span></div>
+        <img src="assets/img/logo.png" alt="Logo Bem Quentinhas Delivery">
+      </div>
+    </div>
+  </div>
+
+  <div class="fita">
+    <div class="wrap">
+      <div><b>A partir de R$ 17,99</b><small>Marmita completa</small></div>
+      <div><b>Seg a sex</b><small>10h30 às 14h45</small></div>
+      <div><b>Delivery e retirada</b><small>Rua Rafael Lopes, 895</small></div>
+      <div><b>Pix e Nubank</b><small>Ou pague na entrega</small></div>
+    </div>
+  </div>
+
+  <section id="cardapio">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Cardápio</span>
+        <h2>O que tem na panela</h2>
+        <p>Toque em Adicionar para montar o pedido. No final você envia tudo pelo WhatsApp.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Categorias" id="tabs"></div>
+      <p class="cat-nota" id="cat-nota" hidden></p>
+      <div class="itens" id="itens" role="tabpanel"></div>
+    </div>
+  </section>
+
+  <section id="pedido" class="pedido-band">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Seu pedido</span>
+        <h2>Pediu, chegou quentinho</h2>
+        <p>Confira os itens, informe o endereço e envie a mensagem pronta pelo WhatsApp.</p>
+      </div>
+      <div class="pedido">
+        <div class="form">
+          <div class="cesta" id="cesta"></div>
+          <div class="field"><label>Como você quer receber?</label>
+            <div class="seg"><label><input type="radio" name="modo" value="entrega" checked><span>Entrega</span></label><label><input type="radio" name="modo" value="retirada"><span>Retirada</span></label></div></div>
+          <div class="field" id="box-end"><label for="f-end">Endereço de entrega</label><input id="f-end" type="text" placeholder="Rua, número, bairro"></div>
+          <div class="field"><label for="f-pag">Pagamento</label>
+            <select id="f-pag"><option>Pix</option><option>Nubank</option><option>Pagamento na entrega</option></select></div>
+          <div class="field"><label for="f-obs">Observações</label><input id="f-obs" type="text" placeholder="Ex.: sem cebola, troco para 50"></div>
+        </div>
+        <div class="ticket" aria-live="polite">
+          <span class="eyebrow">Sua mensagem</span>
+          <pre id="msg"></pre>
+          <div class="total"><span>Total dos itens</span><b id="total">R$ 0,00</b></div>
+          <div class="acts">
+            <a class="btn btn-zap" id="zap" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+            <button class="btn btn-ghost" type="button" id="copiar">Copiar mensagem</button>
+          </div>
+          <p class="nota">Atendemos de segunda a sexta, das 10h30 às 14h45. A taxa de entrega é informada no WhatsApp. Se ele não abrir, copie a mensagem e envie para <b class="zap-num"></b>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre">
+    <div class="wrap sobre">
+      <div>
+        <span class="eyebrow">Sobre a gente</span>
+        <h2>Panela no fogo, marmita na sua porta</h2>
+        <p>A Bem Quentinhas leva comida caseira para quem não tem tempo de cozinhar. Da parmegiana com molho caseiro ao churrasco, tudo vem com arroz, feijão e acompanhamentos à sua escolha.</p>
+        <p>Quer pedir para a equipe inteira ou para uma ocasião especial? Fale com a gente pelo WhatsApp.</p>
+      </div>
+      <div>
+        <span class="eyebrow">Como funciona</span>
+        <ol class="passos">
+          <li><div><b>Escolha no cardápio</b><span>Adicione marmitas, combos, saladas e bebidas.</span></div></li>
+          <li><div><b>Envie pelo WhatsApp</b><span>A mensagem sai pronta, com itens, endereço e total.</span></div></li>
+          <li><div><b>Receba em casa</b><span>Confirmamos o pedido e a taxa de entrega por lá.</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h3>Bem Quentinhas Delivery</h3>
+      <p>Marmitas caseiras em Botucatu/SP</p>
+      <p>Apenas delivery e retirada</p>
+    </div>
+    <ul class="contato">
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Rua Rafael Lopes, 895<br>Botucatu/SP</span></li>
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>Segunda a sexta, das 10h30 às 14h45</span></li>
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.4-4.3A8.5 8.5 0 1 1 8 19.3l-4.5 1.2z"/><path d="M9 8.5c0 3.6 2.9 6.5 6.5 6.5l1-1.6-2.2-1.1-1 .9c-.9-.4-1.7-1.2-2.1-2.1l.9-1-1.1-2.2L9 8.5z"/></svg><span class="copy">WhatsApp: <a id="zap-link" href="#" target="_blank" rel="noopener" class="zap-num"></a><button type="button" id="copiar-num">Copiar</button></span></li>
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/></svg><a href="https://www.instagram.com/bemquentinhas_btu" target="_blank" rel="noopener">@bemquentinhas_btu</a></li>
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h3"/></svg><span>Pix, Nubank e pagamento na entrega</span></li>
+    </ul>
+    <div class="fim">© Bem Quentinhas</div>
+  </div>
+</footer>
+
+<div class="barra" id="barra" hidden>
+  <span><b id="b-qtd">0</b> itens · <b id="b-total">R$ 0,00</b></span>
+  <a class="btn btn-mostarda btn-sm" href="#pedido">Ver pedido</a>
+</div>
+</body>
+</html>
